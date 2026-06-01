@@ -1,0 +1,9 @@
+.env
+*.pem
+node_modules/
+dist/
+backups/
+.DS_Store
+*.log
+*.bak
+*.save
