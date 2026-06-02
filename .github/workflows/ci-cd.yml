@@ -73,15 +73,15 @@ jobs:
             echo "Waiting for backend health check..."
             for i in {1..15}; do
               if curl -f http://localhost/api/health; then
-               echo "Health check passed"
-               exit 0
+                echo "Health check passed"
+                exit 0
               fi
 
-            echo "Health check failed. Retrying in 5 seconds..."
-            sleep 5
-           done
+              echo "Health check failed. Retrying in 5 seconds..."
+              sleep 5
+            done
 
-           echo "Health check failed after retries"
-           docker compose logs --tail=100 backend
-           docker compose logs --tail=100 nginx
-           exit 1
+            echo "Health check failed after retries"
+            docker compose logs --tail=100 backend
+            docker compose logs --tail=100 nginx
+            exit 1
