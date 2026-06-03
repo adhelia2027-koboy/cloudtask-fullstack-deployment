@@ -125,40 +125,55 @@ Prometheus Datasource
 
 ```text
 cloudtask-fullstack-deployment/
+├── .github/
+│   └── workflows/
+│       └── ci-cd.yml
 ├── backend/
 │   ├── Dockerfile
 │   ├── package.json
 │   ├── package-lock.json
-│   └── src/
-│       ├── db.js
-│       ├── server.js
-│       └── smoke.test.js
-├── frontend/
-│   ├── Dockerfile
-│   ├── package.json
-│   ├── index.html
-│   └── src/
-│       ├── App.jsx
-│       └── App.css
-├── nginx/
-│   └── default.conf
-├── monitoring/
-│   └── prometheus/
-│       └── prometheus.yml
+│   ├── src/
+│   │   ├── db.js
+│   │   ├── server.js
+│   │   └── smoke.test.js
+│   └── tests/
 ├── docs/
 │   └── live/
 │       └── deployment-log.md
+├── frontend/
+│   ├── Dockerfile
+│   ├── index.html
+│   ├── package.json
+│   └── src/
+│       ├── App.css
+│       └── App.jsx
+├── monitoring/
+│   └── prometheus/
+│       └── prometheus.yml
+├── nginx/
+│   └── default.conf
 ├── screenshots/
-│   ├── api-tasks-health.png
-│   ├── app-local.png
-│   ├── docker-compose-ps.png
-│   ├── grafana-local.png
+│   ├── app-live-ip-public.png
+│   ├── ssh-ec2-aws.png
+│   ├── docker-compose-ec2.png
+│   ├── github-actions-success.png
+│   ├── dockerhub-images.png
+│   ├── prometheus-targets.png
+│   ├── grafana-datasource.png
+│   ├── grafana-dashboard.png
+│   ├── backend-scaling.png
+│   ├── database-backup.png
+│   ├── security-hardening.png
 │   ├── project-structure.png
-│   └── prometheus-dashboard.png
+│   ├── app-local.png
+│   ├── api-tasks-health.png
+│   └── docker-compose-ps.png
 ├── scripts/
-├── docker-compose.yml
+│   ├── backup-db.sh
+│   └── restore-db.sh
 ├── .env.example
 ├── .gitignore
+├── docker-compose.yml
 └── README.md
 ```
 
@@ -437,54 +452,87 @@ Future scaling improvements:
 
 ## Screenshots
 
-The following screenshots are stored in the `screenshots/` directory and are used as evidence for local deployment, API testing, container status, monitoring, and project structure.
+The following screenshots are stored in the `screenshots/` directory and show the main project results from local testing, AWS EC2 deployment, CI/CD, monitoring, scaling, backup, and security validation.
 
-| No | Screenshot                  | File Name                              | Description                                                                                                                                |
-| -- | --------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| 1  | Application Running Locally | `screenshots/app-local.png`            | Shows the CloudTask frontend running successfully on `http://localhost`.                                                                   |
-| 2  | Docker Compose Services     | `screenshots/docker-compose-ps.png`    | Shows all Docker Compose services running, including frontend, backend, database, Nginx, Prometheus, Grafana, cAdvisor, and Node Exporter. |
-| 3  | API Health and Tasks Test   | `screenshots/api-tasks-health.png`     | Shows API testing results for `/api/health` and `/api/tasks`, including successful database connection.                                    |
-| 4  | Prometheus Targets          | `screenshots/prometheus-dashboard.png` | Shows Prometheus running and monitoring targets such as Prometheus, cAdvisor, and Node Exporter.                                           |
-| 5  | Grafana Running Locally     | `screenshots/grafana-local.png`        | Shows Grafana running locally as the monitoring dashboard interface.                                                                       |
-| 6  | Project Structure           | `screenshots/project-structure.png`    | Shows the project directory structure used for the full-stack deployment.                                                                  |
+| No | Screenshot                    | File Name                                | Description                                                   |
+| -- | ----------------------------- | ---------------------------------------- | ------------------------------------------------------------- |
+| 1  | Live Application on AWS EC2   | `screenshots/app-live-ip-public.png`     | CloudTask application running on AWS EC2 public IP.           |
+| 2  | SSH Access to EC2             | `screenshots/ssh-ec2-aws.png`            | Successful SSH access to the Ubuntu EC2 instance.             |
+| 3  | Docker Compose on EC2         | `screenshots/docker-compose-ec2.png`     | Docker Compose services running on EC2.                       |
+| 4  | GitHub Actions CI/CD          | `screenshots/github-actions-success.png` | Successful CI/CD pipeline execution.                          |
+| 5  | Docker Hub Images             | `screenshots/dockerhub-images.png`       | Backend and frontend images pushed to Docker Hub.             |
+| 6  | Prometheus Targets            | `screenshots/prometheus-targets.png`     | Prometheus targets showing UP status.                         |
+| 7  | Grafana Data Source           | `screenshots/grafana-datasource.png`     | Grafana connected to Prometheus data source.                  |
+| 8  | Grafana Dashboard             | `screenshots/grafana-dashboard.png`      | Monitoring dashboard for EC2 and containers.                  |
+| 9  | Backend Scaling               | `screenshots/backend-scaling.png`        | Backend service scaled to 2 containers.                       |
+| 10 | Database Backup               | `screenshots/database-backup.png`        | PostgreSQL backup script executed successfully.               |
+| 11 | Security Hardening Check      | `screenshots/security-hardening.png`     | Basic security checks for ports, Docker network, and secrets. |
+| 12 | Project Structure             | `screenshots/project-structure.png`      | Project directory structure.                                  |
+| 13 | Local Application             | `screenshots/app-local.png`              | CloudTask application running locally.                        |
+| 14 | Local API Test                | `screenshots/api-tasks-health.png`       | Local backend health check and tasks API test.                |
+| 15 | Local Docker Compose Services | `screenshots/docker-compose-ps.png`      | Docker Compose services running locally.                      |
 
-### 1. Application Running Locally
+### Live Application on AWS EC2
 
-File: `screenshots/app-local.png`
+![Live Application on AWS EC2](screenshots/app-live-ip-public.png)
 
-![Application Running Locally](screenshots/app-local.png)
+### SSH Access to EC2
 
-### 2. Docker Compose Services
+![SSH Access to EC2](screenshots/ssh-ec2-aws.png)
 
-File: `screenshots/docker-compose-ps.png`
+### Docker Compose on EC2
 
-![Docker Compose Services](screenshots/docker-compose-ps.png)
+![Docker Compose on EC2](screenshots/docker-compose-ec2.png)
 
-### 3. API Health and Tasks Test
+### GitHub Actions CI/CD
 
-File: `screenshots/api-tasks-health.png`
+![GitHub Actions CI/CD](screenshots/github-actions-success.png)
 
-![API Health and Tasks Test](screenshots/api-tasks-health.png)
+### Docker Hub Images
 
-### 4. Prometheus Targets
+![Docker Hub Images](screenshots/dockerhub-images.png)
 
-File: `screenshots/prometheus-dashboard.png`
+### Prometheus Targets
 
-![Prometheus Targets](screenshots/prometheus-dashboard.png)
+![Prometheus Targets](screenshots/prometheus-targets.png)
 
-### 5. Grafana Running Locally
+### Grafana Data Source
 
-File: `screenshots/grafana-local.png`
+![Grafana Data Source](screenshots/grafana-datasource.png)
 
-![Grafana Running Locally](screenshots/grafana-local.png)
+### Grafana Dashboard
 
-### 6. Project Structure
+![Grafana Dashboard](screenshots/grafana-dashboard.png)
 
-File: `screenshots/project-structure.png`
+### Backend Scaling
+
+![Backend Scaling](screenshots/backend-scaling.png)
+
+### Database Backup
+
+![Database Backup](screenshots/database-backup.png)
+
+### Security Hardening Check
+
+![Security Hardening Check](screenshots/security-hardening.png)
+
+### Project Structure
 
 ![Project Structure](screenshots/project-structure.png)
 
----
+### Local Application
+
+![Local Application](screenshots/app-local.png)
+
+### Local API Test
+
+![Local API Test](screenshots/api-tasks-health.png)
+
+### Local Docker Compose Services
+
+![Local Docker Compose Services](screenshots/docker-compose-ps.png)
+
+----
 
 ## Current Local Test Result
 
